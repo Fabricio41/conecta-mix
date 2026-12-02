@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b35">
+      <meta name="description" content="Conecta Mix: tecnologia, utilidades, presentes e novidades em um só lugar.">
+    <title>Conecta Mix | Tudo em um só lugar</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="topline">
+      <div class="container topline-inner">
+        <span><i data-lucide="truck"></i> Variedade para facilitar o seu dia</span>
+        <span class="demo-label"><i data-lucide="info"></i> Loja demonstrativa · produtos e valores fictícios</span>
+        <a href="./admin.html"><i data-lucide="settings-2"></i> Painel da loja</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-main">
+        <a class="brand" href="#" aria-label="Conecta Mix, página inicial">
+          <span class="brand-mark"><i data-lucide="shopping-bag"></i><b>+</b></span>
+          <span class="brand-copy"><strong data-store-name>Conecta Mix</strong><small>TUDO EM UM SÓ LUGAR</small></span>
+        </a>
+        <form class="search-form" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Buscar produtos</label>
+          <i data-lucide="search"></i>
+          <input id="search-input" type="search" placeholder="O que você está procurando?" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <button class="header-action" id="favorites-filter" type="button" aria-label="Mostrar favoritos">
+            <i data-lucide="heart"></i><span>Favoritos</span><b id="favorite-count" class="action-count">0</b>
+          </button>
+          <button class="header-action cart-trigger" type="button" aria-label="Abrir carrinho">
+            <span class="cart-icon"><i data-lucide="shopping-cart"></i><b id="cart-count" class="cart-count">0</b></span><span>Carrinho</span>
+          </button>
+        </div>
+      </div>
+      <nav class="category-nav" aria-label="Categorias">
+        <div class="container nav-inner">
+          <button class="nav-category is-active" data-category="all" type="button">Início</button>
+          <a class="nav-category" href="#ofertas">Ofertas</a>
+          <a class="nav-category" href="#novidades">Novidades</a>
+          <button class="nav-category" data-category="som" type="button">Som & áudio</button>
+          <button class="nav-category" data-category="informatica" type="button">Informática</button>
+          <button class="nav-category" data-category="iluminacao" type="button">Iluminação</button>
+          <button class="nav-category" data-category="relogios" type="button">Relógios</button>
+          <button class="nav-category" data-category="perfumes" type="button">Perfumes</button>
+          <button class="nav-category" data-category="casa" type="button">Casa & utilidades</button>
+          <button class="nav-category" data-category="presentes" type="button">Presentes</button>
+          <button class="nav-category" data-category="ferramentas" type="button">Ferramentas</button>
+          <button class="nav-category" data-category="suportes" type="button">Suportes</button>
+          <button class="nav-category" data-category="eletrodomesticos" type="button">Eletrodomésticos</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container" aria-label="Conheça a Conecta Mix">
+        <a class="hero-art" href="#produtos" aria-label="Ver produtos da Conecta Mix">
+          <img src="./assets/conectamix-banner.jpg" alt="Conecta Mix: eletrônicos, utilidades e presentes, tudo o que você precisa em um só lugar">
+          <span class="hero-image-note">Produtos demonstrativos · imagens ilustrativas</span>
+        </a>
+        <div class="hero-caption">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> A praticidade que combina com você</span>
+          <p id="store-slogan">Tudo o que você precisa em um só lugar!</p>
+          <a class="button button-primary" href="#produtos">Explore a loja <i data-lucide="arrow-right"></i></a>
+        </div>
+      </section>
+
+      <section class="container category-section" aria-labelledby="categories-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">Explore por interesse</span><h2 id="categories-title">Encontre o que procura</h2></div>
+          <span class="section-aside">10 categorias, muitas possibilidades</span>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <section class="deals-band" id="offers-banner">
+        <div class="container deals-inner">
+          <div class="deals-copy"><span class="deals-icon"><i data-lucide="zap"></i></span><div><span class="section-kicker">Seleção especial</span><h2>Achados da semana</h2><p>Boas ideias para deixar a rotina mais leve.</p></div></div>
+          <button class="text-link" type="button" data-scroll="ofertas">Ver ofertas <i data-lucide="arrow-right"></i></button>
+        </div>
+      </section>
+
+      <section class="container product-section" id="ofertas">
+        <div class="section-heading">
+          <div><span class="section-kicker">Oportunidades para descobrir</span><h2>Ofertas da semana</h2></div>
+          <span class="demo-chip"><i data-lucide="badge-percent"></i> Preços promocionais demonstrativos</span>
+        </div>
+        <div class="product-grid" id="offers-grid"></div>
+      </section>
+
+      <section class="feature-strip container">
+        <div><i data-lucide="sparkles"></i><span><b>Variedade de verdade</b><small>Escolhas para todos os momentos</small></span></div>
+        <div><i data-lucide="messages-square"></i><span><b>Atendimento próximo</b><small>Fale com a loja pelo WhatsApp</small></span></div>
+        <div><i data-lucide="shield-check"></i><span><b>Compra com confiança</b><small>Informações claras em cada produto</small></span></div>
+      </section>
+
+      <section class="container product-section" id="produtos">
+        <div class="section-heading">
+          <div><span class="section-kicker">Escolhidos para você</span><h2 id="catalog-title">Mais procurados</h2></div>
+          <label class="sort-control">Ordenar por
+            <select id="sort-select" aria-label="Ordenar produtos">
+              <option value="featured">Em destaque</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome</option>
+            </select>
+          </label>
+        </div>
+        <p class="results-note" id="results-note"></p>
+        <div class="product-grid" id="catalog-grid"></div>
+        <div class="empty-state hidden" id="empty-state"><i data-lucide="search-x"></i><h3>Nenhum produto encontrado</h3><p>Tente buscar por outro termo ou escolha uma categoria diferente.</p><button class="button button-outline" id="clear-filters" type="button">Limpar filtros</button></div>
+      </section>
+
+      <section class="container product-section new-arrivals" id="novidades">
+        <div class="section-heading">
+          <div><span class="section-kicker">Acabaram de chegar</span><h2>Novidades</h2></div>
+          <span class="section-aside">Novas ideias para descobrir</span>
+        </div>
+        <div class="product-grid" id="new-products-grid"></div>
+      </section>
+
+      <section class="newsletter">
+        <div class="container newsletter-inner">
+          <span class="newsletter-icon"><i data-lucide="mail"></i></span>
+          <div><span class="section-kicker">Novidades sem complicação</span><h2>Fique por dentro da Conecta Mix</h2><p>Cadastre seu e-mail para conhecer novidades e ofertas.</p></div>
+          <form id="newsletter-form"><label class="sr-only" for="newsletter-email">Seu e-mail</label><input id="newsletter-email" type="email" placeholder="Seu melhor e-mail" required><button class="button button-primary" type="submit">Quero receber</button></form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#"><span class="brand-mark"><i data-lucide="shopping-bag"></i><b>+</b></span><span class="brand-copy"><strong data-store-name>Conecta Mix</strong><small>TUDO EM UM SÓ LUGAR</small></span></a>
+          <p>Eletrônicos, utilidades, presentes e boas ideias para o seu dia a dia.</p>
+        </div>
+        <div><h3>Atendimento</h3><p>Fale com a nossa equipe pelo WhatsApp.</p><button class="footer-link" type="button" data-whatsapp><i data-lucide="message-circle"></i> Conversar com a loja</button></div>
+        <div><h3>Explore</h3><a href="#produtos">Produtos em destaque</a><a href="#ofertas">Ofertas da semana</a><a href="./admin.html">Painel demonstrativo</a></div>
+        <div class="footer-disclaimer"><i data-lucide="info"></i><p>Esta é uma loja fictícia para demonstração. Produtos, preços, estoque e imagens são ilustrativos; não representam uma oferta comercial real.</p></div>
+      </div>
+      <div class="footer-bottom"><div class="container"><span>© <span id="current-year"></span> Conecta Mix · Projeto demonstrativo da F2 Sistemas e Automação</span><span>Feito para conectar você ao que importa.</span></div></div>
+    </footer>
+
+    <button class="whatsapp-float" type="button" data-whatsapp aria-label="Conversar com a loja pelo WhatsApp"><i data-lucide="message-circle"></i><span>Fale com a gente</span></button>
+    <nav class="mobile-dock" aria-label="Atalhos rápidos">
+      <a href="#"><i data-lucide="house"></i><span>Início</span></a><a href="#categories-title"><i data-lucide="layout-grid"></i><span>Categorias</span></a><button id="mobile-search" type="button"><i data-lucide="search"></i><span>Buscar</span></button><button class="cart-trigger" type="button"><i data-lucide="shopping-bag"></i><span>Carrinho</span><b id="mobile-cart-count">0</b></button>
+    </nav>
+
+    <div class="overlay hidden" id="overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+      <div class="drawer-header"><div><span class="section-kicker">Sua sacola</span><h2>Meu carrinho <span id="drawer-cart-count"></span></h2></div><button class="icon-button" type="button" data-close-cart aria-label="Fechar carrinho"><i data-lucide="x"></i></button></div>
+      <div class="demo-warning"><i data-lucide="info"></i> Pedido demonstrativo. Nenhuma compra ou cobrança será realizada.</div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty hidden" id="cart-empty"><i data-lucide="shopping-basket"></i><h3>Sua sacola está esperando</h3><p>Adicione produtos para começar.</p><button class="button button-outline" type="button" data-close-cart>Continuar explorando</button></div>
+      <div class="cart-summary" id="cart-summary"><div class="summary-row"><span>Subtotal</span><b id="cart-subtotal">R$ 0,00</b></div><div class="summary-row"><span>Entrega</span><span>Combinar pelo WhatsApp</span></div><div class="summary-row summary-total"><span>Total estimado</span><b id="cart-total">R$ 0,00</b></div><button class="button button-primary checkout-button" id="checkout-button" type="button">Finalizar pelo WhatsApp <i data-lucide="arrow-up-right"></i></button><small>O valor final e a disponibilidade são confirmados com a loja.</small></div>
+    </aside>
+    <dialog class="product-dialog" id="product-dialog" aria-label="Detalhes do produto"><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Fechar detalhes"><i data-lucide="x"></i></button><div id="product-detail"></div></dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

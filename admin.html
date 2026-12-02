@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b35">
+    <meta name="robots" content="noindex">
+    <title>Painel demonstrativo | Conecta Mix</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./admin.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="./src/admin.js"></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-topbar">
+      <a class="brand brand-light" href="./index.html"><span class="brand-mark"><i data-lucide="shopping-bag"></i><b>+</b></span><span class="brand-copy"><strong>Conecta<span>Mix</span></strong><small>PAINEL DA LOJA</small></span></a>
+      <div class="admin-top-actions"><span class="admin-status"><i></i> Modo demonstrativo</span><a class="admin-store-link" href="./index.html"><i data-lucide="external-link"></i> Ver loja</a></div>
+    </header>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-side-label">GERENCIAMENTO</div>
+        <button class="admin-tab is-active" type="button" data-tab="dashboard"><i data-lucide="layout-dashboard"></i> Visão geral</button>
+        <button class="admin-tab" type="button" data-tab="products"><i data-lucide="package"></i> Produtos <span id="side-product-count">30</span></button>
+        <button class="admin-tab" type="button" data-tab="categories"><i data-lucide="shapes"></i> Categorias</button>
+        <button class="admin-tab" type="button" data-tab="settings"><i data-lucide="store"></i> Dados da loja</button>
+        <div class="admin-sidebar-note"><i data-lucide="info"></i><p>As alterações são salvas apenas neste navegador. Este painel não possui autenticação nem integração com pedidos reais.</p></div>
+        <a class="admin-back-link" href="./index.html"><i data-lucide="arrow-left"></i> Voltar à loja</a>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-page-heading"><div><span class="section-kicker">Conecta Mix · administração</span><h1 id="page-title">Visão geral</h1><p>Gerencie o conteúdo demonstrativo da sua loja.</p></div><span class="demo-chip"><i data-lucide="info"></i> Dados fictícios</span></div>
+        <div class="admin-alert"><i data-lucide="triangle-alert"></i><span>Painel de demonstração. Não conectado a uma base de dados ou sistema de vendas.</span></div>
+
+        <section class="admin-panel is-current" data-panel="dashboard">
+          <div class="dashboard-stats" id="dashboard-stats"></div>
+          <div class="dashboard-columns">
+            <section class="admin-card">
+              <div class="admin-card-heading"><div><span class="section-kicker">Acompanhe de perto</span><h2>Estoque baixo</h2></div><i data-lucide="package-search"></i></div>
+              <div class="low-stock-list" id="low-stock-list"></div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-heading"><div><span class="section-kicker">Sua vitrine</span><h2>Ações rápidas</h2></div><i data-lucide="zap"></i></div>
+              <div class="quick-actions">
+                <button type="button" data-go="products"><i data-lucide="plus"></i><span><b>Adicionar produto</b><small>Inclua um item ao catálogo</small></span><i data-lucide="arrow-up-right"></i></button>
+                <button type="button" data-go="categories"><i data-lucide="shapes"></i><span><b>Organizar categorias</b><small>Atualize a navegação da loja</small></span><i data-lucide="arrow-up-right"></i></button>
+                <button type="button" data-go="settings"><i data-lucide="message-circle"></i><span><b>Configurar WhatsApp</b><small>Conecte um número da loja</small></span><i data-lucide="arrow-up-right"></i></button>
+              </div>
+            </section>
+          </div>
+          <section class="admin-card admin-recent">
+            <div class="admin-card-heading"><div><span class="section-kicker">Catálogo</span><h2>Produtos em destaque</h2></div><button class="text-link" type="button" data-go="products">Gerenciar catálogo <i data-lucide="arrow-right"></i></button></div>
+            <div id="featured-list"></div>
+          </section>
+        </section>
+
+        <section class="admin-panel" data-panel="products">
+          <div class="admin-card">
+            <div class="admin-card-heading product-list-heading"><div><span class="section-kicker">Seu catálogo</span><h2>Produtos cadastrados <span id="admin-product-count"></span></h2></div><button class="button button-primary" id="new-product" type="button"><i data-lucide="plus"></i> Novo produto</button></div>
+            <div class="admin-table-tools"><label class="admin-search"><i data-lucide="search"></i><input id="admin-search" type="search" placeholder="Buscar produto"></label><label>Categoria <select id="admin-category-filter"><option value="all">Todas as categorias</option></select></label></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody id="admin-product-rows"></tbody></table></div>
+            <p class="table-footnote">Preços, disponibilidade e produtos são fictícios e demonstrativos.</p>
+          </div>
+        </section>
+
+        <section class="admin-panel" data-panel="categories">
+          <div class="category-admin-columns">
+            <section class="admin-card"><div class="admin-card-heading"><div><span class="section-kicker">Navegação da loja</span><h2>Categorias cadastradas</h2></div><i data-lucide="shapes"></i></div><div class="category-admin-list" id="category-admin-list"></div></section>
+            <section class="admin-card"><div class="admin-card-heading"><div><span class="section-kicker">Amplie sua vitrine</span><h2>Adicionar categoria</h2></div></div>
+              <form class="admin-form" id="category-form"><label>Nome da categoria<input name="name" required maxlength="45" placeholder="Ex.: Acessórios para viagem"></label><label>Ícone Lucide<input name="icon" maxlength="30" value="shapes" placeholder="Ex.: luggage"></label><label>Descrição curta<input name="description" maxlength="70" placeholder="Uma frase para apresentar a categoria"></label><button class="button button-primary" type="submit"><i data-lucide="plus"></i> Criar categoria</button></form>
+              <p class="form-hint">Categorias com produtos vinculados não podem ser excluídas.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-panel" data-panel="settings">
+          <div class="settings-grid">
+            <section class="admin-card"><div class="admin-card-heading"><div><span class="section-kicker">Identidade e contato</span><h2>Dados da loja</h2></div><i data-lucide="store"></i></div>
+              <form class="admin-form settings-form" id="settings-form">
+                <label>Nome da loja<input name="storeName" required maxlength="55"></label>
+                <label>Slogan<input name="slogan" maxlength="90"></label>
+                <label>WhatsApp da loja <span class="field-help">Código do país + DDD + número, apenas dígitos.</span><input name="whatsapp" inputmode="numeric" placeholder="5511999999999"></label>
+                <label>Alerta de estoque baixo<input name="lowStockThreshold" type="number" min="0" max="999" required></label>
+                <button class="button button-primary" type="submit"><i data-lucide="save"></i> Salvar dados da loja</button>
+              </form>
+            </section>
+            <section class="admin-card"><div class="admin-card-heading"><div><span class="section-kicker">Vitrine inicial</span><h2>Banner principal</h2></div><i data-lucide="image"></i></div>
+              <form class="admin-form" id="banner-form"><label>Endereço da imagem<input name="banner" type="text" placeholder="./assets/conectamix-banner.jpg"></label><label>Ou envie um arquivo de imagem<input name="bannerFile" type="file" accept="image/*"></label><img class="banner-preview" id="banner-preview" alt="Prévia do banner principal"><button class="button button-primary" type="submit"><i data-lucide="image-plus"></i> Salvar banner</button></form>
+              <p class="form-hint">Imagem enviada: até 500 KB. Salva neste navegador para a demonstração.</p>
+            </section>
+            <section class="admin-card reset-card"><div><span class="section-kicker">Ambiente demonstrativo</span><h2>Restaurar dados de exemplo</h2><p>Substitui seus produtos, categorias e configurações locais pelos dados iniciais desta demonstração.</p></div><button class="button button-outline" id="reset-store" type="button"><i data-lucide="rotate-ccw"></i> Restaurar demonstração</button></section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="admin-dialog" id="product-editor">
+      <div class="admin-dialog-heading"><div><span class="section-kicker">Catálogo demonstrativo</span><h2 id="editor-title">Novo produto</h2></div><button class="icon-button" type="button" data-close-editor aria-label="Fechar"><i data-lucide="x"></i></button></div>
+      <form class="admin-form product-form" id="product-form">
+        <input type="hidden" name="id">
+        <label>Nome do produto<input name="name" required maxlength="90"></label>
+        <label>Categoria<select name="categoryId" required></select></label>
+        <label class="form-wide">Descrição curta<textarea name="description" required rows="2" maxlength="180"></textarea></label>
+        <label class="form-wide">Descrição completa<textarea name="longDescription" rows="3" maxlength="500"></textarea></label>
+        <label>Preço promocional (R$)<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Preço normal (R$)<input name="oldPrice" type="number" min="0" step="0.01"></label>
+        <label>Estoque demonstrativo<input name="stock" type="number" min="0" step="1" required></label>
+        <label class="form-wide">URL ou caminho da imagem<input name="image" type="text" placeholder="https://... ou ./assets/imagem.jpg"></label>
+        <label class="form-wide">Ou envie uma imagem (máximo 350 KB)<input name="imageFile" type="file" accept="image/*"></label>
+        <label class="form-wide">Especificações (separadas por vírgula)<input name="specs" type="text" placeholder="Conexão USB, Material leve"></label>
+        <label class="form-checkbox form-wide"><input name="featured" type="checkbox"> Destacar na vitrine</label>
+        <label class="form-checkbox form-wide"><input name="isNew" type="checkbox"> Exibir em novidades</label>
+        <div class="form-wide editor-actions"><button class="button button-outline" type="button" data-close-editor>Cancelar</button><button class="button button-primary" type="submit"><i data-lucide="save"></i> Salvar produto</button></div>
+      </form>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
